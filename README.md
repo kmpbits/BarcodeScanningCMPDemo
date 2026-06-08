@@ -1,31 +1,72 @@
-This is a Kotlin Multiplatform project targeting Android, iOS.
+# BarcodeScanningCMP
 
-* [/iosApp](./iosApp/iosApp) contains an iOS application. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+A demo project showcasing **Barcode Scanning** implementation in **Compose Multiplatform (CMP)**, targeting both **Android** and **iOS**. This project serves as a practical example for an accompanying technical article on implementing platform-specific camera capabilities in a shared UI codebase.
 
-* [/shared](./shared/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./shared/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./shared/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./shared/src/jvmMain/kotlin)
-    folder is the appropriate location.
+## 📱 Features
 
-### Running the apps
+- **Cross-Platform UI**: Built with Compose Multiplatform for a consistent look and feel.
+- **Native Performance**: Leverages platform-specific APIs for camera and barcode processing.
+- **Real-time Detection**: Fast and accurate scanning of various barcode formats (QR, EAN, etc.).
+- **Shared Logic**: Centralized state management and scanning callbacks.
 
-Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
+## 🛠 Tech Stack
 
-- Android app: `./gradlew :androidApp:assembleDebug`
-- iOS app: open the [/iosApp](./iosApp) directory in Xcode and run it from there.
+- **[Compose Multiplatform](https://www.jetbrains.com/lp/compose-multiplatform/)**: Shared UI framework.
+- **[Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform.html)**: Shared business logic.
+- **Android**:
+  - [CameraX](https://developer.android.com/training/camerax): Modern Android camera library.
+  - [ML Kit Barcode Scanning](https://developers.google.com/ml-kit/vision/barcode-scanning): High-performance barcode detection.
+- **iOS**:
+  - [AVFoundation](https://developer.apple.com/documentation/avfoundation): Native Apple framework for camera and metadata capture.
 
-### Running tests
+## 🏗 Project Structure
 
-Use the run button in your IDE's editor gutter, or run tests using Gradle tasks:
+- `:shared`: Contains the shared Compose UI and the `expect/actual` declarations for the barcode scanner.
+  - `commonMain`: Shared UI and scanner interface.
+  - `androidMain`: Implementation using CameraX and ML Kit.
+  - `iosMain`: Implementation using AVFoundation and `UIKitView`.
+- `:androidApp`: Entry point for the Android application.
+- `iosApp`: Xcode project for the iOS application.
 
-- Android tests: `./gradlew :shared:testAndroidHostTest`
-- iOS tests: `./gradlew :shared:iosSimulatorArm64Test`
+## 🚀 Getting Started
+
+### Prerequisites
+
+- [Android Studio](https://developer.android.com/studio) (latest version)
+- [Xcode](https://developer.apple.com/xcode/) (for iOS development)
+- Kotlin Multiplatform Mobile plugin installed in Android Studio.
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/your-username/BarcodeScanningCMP.git
+   ```
+2. Open the project in Android Studio.
+
+### Running the Apps
+
+#### Android
+- Select `androidApp` in the run configurations and click **Run**.
+- Or use the command line:
+  ```bash
+  ./gradlew :androidApp:assembleDebug
+  ```
+
+#### iOS
+- Open `iosApp/iosApp.xcworkspace` in Xcode.
+- Select your target device/simulator and click **Run**.
+- **Note**: Camera features require a physical device for actual scanning.
+
+## 📖 Implementation Details
+
+This project highlights a powerful pattern in Compose Multiplatform: **declaring `@Composable` functions as `expect/actual`**. This allows you to define a UI component's interface in common code while providing platform-specific implementations that leverage native views:
+
+- **Android**: Uses `AndroidView` to host a CameraX `PreviewView`, with an `ImageAnalysis` analyzer that passes frames to ML Kit.
+- **iOS**: Uses `UIKitView` to host a custom `UIView` (`BarcodeScannerView`) that manages an `AVCaptureSession` and handles `AVCaptureMetadataOutput`.
+
+This approach demonstrates that the `expect/actual` mechanism isn't limited to logic—it's equally effective for platform-integrated UI components.
 
 ---
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+*This project was created as a demo for a technical article on KMP Bits. Feel free to use it as a reference for your own Compose Multiplatform projects!*
