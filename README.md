@@ -1,6 +1,6 @@
 # BarcodeScanningCMP
 
-A demo project showcasing **Barcode Scanning** implementation in **Compose Multiplatform (CMP)**, targeting both **Android** and **iOS**. This project serves as a practical example for an accompanying technical article on implementing platform-specific camera capabilities in a shared UI codebase.
+A demo project showcasing **Barcode Scanning** implementation in **Compose Multiplatform (CMP)**, targeting both **Android** and **iOS**. This project serves as a practical example for the technical article [Barcode Scanning in Compose Multiplatform](https://www.kmpbits.com/posts/barcode-scanning-compose-multiplatform).
 
 ## 📱 Features
 
@@ -69,4 +69,4 @@ This approach demonstrates that the `expect/actual` mechanism isn't limited to l
 
 ---
 
-*This project was created as a demo for a technical article on KMP Bits. Feel free to use it as a reference for your own Compose Multiplatform projects!*
+*This project was created as a demo for the article [Barcode Scanning in Compose Multiplatform](https://www.kmpbits.com/posts/barcode-scanning-compose-multiplatform) on KMP Bits. Feel free to use it as a reference for your own Compose Multiplatform projects!*
